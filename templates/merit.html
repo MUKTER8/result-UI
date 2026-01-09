@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Merit List</title>
+    <link rel="stylesheet" href="/static/merit.css" />
+  </head>
+
+  <body>
+    <div class="page-wrapper">
+      <!-- WATERMARK -->
+      <div class="watermark"></div>
+
+      <!-- ================= HEADER ================= -->
+      <header class="institute-header">
+        <div class="header-left">
+          <h1>Baitul Hikmah Madrasah</h3>
+          <h3>Oxygen Branch, Chattogram, Bangladesh</h6>
+          <p><h5>"Moral Education, Discipline & Modern Knowledge"</h5></p>
+        <p class="institute-address">Safa Laila Mansion, Kuais Connecting Road, Oxygen, Bayezid,
+            Chattogram</p><br>
+             <h4>Merit List</h4>
+             <!-- Publication Year -->
+             <p class="publication-year">Publication Year: <strong id="pubYear">2025</strong></p>
+        </div>
+        
+
+        <div class="header-right">
+          <img src="/static/logo.png" class="institute-logo" />
+        </div>
+      </header>
+
+      <!-- ================= INPUT ================= -->
+      <section class="input-section no-print">
+        <div class="input-card">
+          <div class="input-group">
+            <label>Class</label>
+            <select id="className">
+              <option value="Play">Play</option>
+              <option value="Nursery">Nursary</option>
+              <option value="Class 1">Class 1</option>
+              <option value="Class 2">Class 2</option>
+              <option value="Class 3">Class 3</option>
+              <option value="Class 4">Class 4</option>
+              <option value="Class 5">Class 5</option>
+              <option value="Class 6">Class 6</option>
+              <option value="Class 7">Class 7</option>
+              <option value="Class 8">Class 8</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label>Section</label>
+            <select id="sectionName">
+              <option value="A">A</option>
+              <option value="B">B</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label>Search by ID</label>
+            <input type="number" id="searchId" placeholder="Optional" />
+          </div>
+
+          <div class="button-group">
+            <button onclick="loadMerit()">Load Merit</button>
+            <button onclick="window.print()">Download PDF</button>
+            <a href="/" class="back-btn">← Back to Result</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SUMMARY ================= -->
+      <section class="summary-section">
+        <h3 id="printClass">---</h3>
+
+        <div class="summary-box">
+          <div>Total Students: <strong id="totalStudent">0</strong></div>
+          <div>Passed: <strong id="totalPass">0</strong></div>
+          <div>Failed: <strong id="totalFail">0</strong></div>
+        </div>
+      </section>
+
+      <!-- ================= TABLE ================= -->
+      <section class="table-section">
+        <table class="merit-table">
+          <thead>
+            <tr>
+              <th>Merit</th>
+              <th>ID</th>
+              <th>Roll</th>
+              <th>Name</th>
+              <th>Total Marks</th>
+              <th>GPA</th>
+              <th>Status</th>
+              <th>Pass</th>
+              <th>Fail</th>
+            </tr>
+          </thead>
+
+          <tbody id="meritBody">
+            <tr>
+              <td colspan="9">Load class & section to see merit list</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ================= SIGNATURE ================= -->
+      <section class="signature-section">
+        <div class="signature-box left">
+          <img src="/static/examcontroler.png" />
+          <div class="sign-line"></div>
+          <p>Exam Controller</p>
+        </div>
+
+        <div class="signature-box right">
+          <img src="/static/principal.png" />
+          <div class="sign-line"></div>
+          <p>Principal</p>
+        </div>
+      </section>
+
+    </div>
+
+    <script>
+let isReload = false;
+
+window.addEventListener("keydown", (e) => {
+  if (e.key === "F5" || (e.ctrlKey && e.key === "r")) {
+    isReload = true;
+  }
+});
+
+window.addEventListener("beforeunload", () => {
+  if (!isReload) {
+    navigator.sendBeacon("/shutdown");
+  }
+});
+</script>
+
+    <script src="/static/merit.js"></script>
+  </body>
+</html>

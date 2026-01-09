@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Student Result Sheet</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+
+  <body>
+    <div class="page-wrapper">
+      <div class="watermark"></div>
+
+      <!-- ================= HEADER ================= -->
+      <header class="institute-header">
+        <!-- ✅ LOGO MOVED TO LEFT -->
+        <div class="header-left-logo">
+          <img src="/static/logo.png" class="institute-logo" />
+        </div>
+
+        <div class="header-center">
+          <h1 class="institute-name">Baitul Hikmah Madrasah</h1>
+          <h6>Oxygen Branch, Chattogram, Bangladesh</h6>
+          <p class="institute-motto"><h5>
+            "Moral Education, Discipline & Modern Knowledge"
+          </h5></p>
+          <p class="institute-address">
+            Safa Laila Mansion, Kuais Connecting Road, Oxygen, Bayezid,
+            Chattogram
+          </p><br />
+          <h4>Result Card</h4>
+          <p class="publication-year">Publication Year: <strong id="pubYear">---</strong></p>
+        </div>
+      </header>
+
+      <!-- ================= SEARCH / ACTION ================= -->
+      <section class="search-section no-print">
+        <div class="search-box">
+          <label>Class</label>
+          <select id="className">
+            <option value="Play">Play</option>
+            <option value="Nursery">Nursery</option>
+            <option value="Class 1">Class 1</option>
+            <option value="Class 2">Class 2</option>
+            <option value="Class 3">Class 3</option>
+            <option value="Class 4">Class 4</option>
+            <option value="Class 5">Class 5</option>
+            <option value="Class 6">Class 6</option>
+            <option value="Class 7">Class 7</option>
+            <option value="Class 8">Class 8</option>
+          </select>
+
+          <label>Section</label>
+          <select id="sectionName">
+            <option value="A">A</option>
+            <option value="B">B</option>
+          </select>
+
+          <label>ID</label>
+          <input type="number" id="studentId" />
+
+          <button onclick="loadResult()">Get Result</button>
+          <button onclick="window.print()">Download PDF</button>
+          <a href="/merit">
+            <button type="button">View Merit List</button>
+          </a>
+        </div>
+      </section>
+
+      <!-- ================= INFO SECTION ================= -->
+      <section class="info-section" style="grid-template-columns: 1.2fr 1fr 1fr">
+        <!-- ================= STUDENT INFO ================= -->
+        <div class="student-info">
+          <h3>Student Information</h3>
+          <table>
+            <tr>
+              <td>Name</td>
+              <td><strong id="sName">---</strong></td>
+            </tr>
+            <tr>
+              <td>Class</td>
+              <td><strong id="sClass">---</strong></td>
+            </tr>
+            <tr>
+              <td>Section</td>
+              <td><strong id="sSection">---</strong></td>
+            </tr>
+            <tr>
+              <td>Roll</td>
+              <td><strong id="sRoll">---</strong></td>
+            </tr>
+            <tr>
+              <td>ID</td>
+              <td><strong id="sID">---</strong></td>
+            </tr>
+            <tr>
+              <td>Result Status</td>
+              <td>
+                <strong id="studentStatus" class="status-text">---</strong>
+              </td>
+            </tr>
+            <tr>
+              <td>Merit Position</td>
+              <td><strong id="studentMerit">---</strong></td>
+            </tr>
+            <tr>
+              <td>Passed Subjects</td>
+              <td><strong id="passSubject">---</strong></td>
+            </tr>
+            <tr>
+              <td>Failed Subjects</td>
+              <td><strong id="failSubject">---</strong></td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- ================= 50 MARKS GRADING ================= -->
+        <div class="grading-info">
+          <h3>50 Marks Subjects Grading</h3>
+          <table>
+            <tr>
+              <th>Marks</th>
+              <th>Grade</th>
+              <th>GPA</th>
+            </tr>
+            <tr>
+              <td>40–50</td>
+              <td>A+</td>
+              <td>5.00</td>
+            </tr>
+            <tr>
+              <td>35–39</td>
+              <td>A</td>
+              <td>4.00</td>
+            </tr>
+            <tr>
+              <td>30–34</td>
+              <td>A-</td>
+              <td>3.50</td>
+            </tr>
+            <tr>
+              <td>25–29</td>
+              <td>B</td>
+              <td>3.00</td>
+            </tr>
+            <tr>
+              <td>20–24</td>
+              <td>C</td>
+              <td>2.00</td>
+            </tr>
+            <tr>
+              <td>17–19</td>
+              <td>D</td>
+              <td>1.00</td>
+            </tr>
+            <tr>
+              <td>0–16</td>
+              <td>F</td>
+              <td>0.00</td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- ================= 100 MARKS GRADING ================= -->
+        <div class="grading-info">
+          <h3>100 Marks Subjects Grading</h3>
+          <table>
+            <tr>
+              <th>Marks</th>
+              <th>Grade</th>
+              <th>GPA</th>
+            </tr>
+            <tr>
+              <td>80–100</td>
+              <td>A+</td>
+              <td>5.00</td>
+            </tr>
+            <tr>
+              <td>70–79</td>
+              <td>A</td>
+              <td>4.00</td>
+            </tr>
+            <tr>
+              <td>60–69</td>
+              <td>A-</td>
+              <td>3.50</td>
+            </tr>
+            <tr>
+              <td>50–59</td>
+              <td>B</td>
+              <td>3.00</td>
+            </tr>
+            <tr>
+              <td>40–49</td>
+              <td>C</td>
+              <td>2.00</td>
+            </tr>
+            <tr>
+              <td>33–39</td>
+              <td>D</td>
+              <td>1.00</td>
+            </tr>
+            <tr>
+              <td>0–32</td>
+              <td>F</td>
+              <td>0.00</td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- ✅ COMBINED EXAM TABLE -->
+      <section class="combined-exam-section">
+        <h3 class="combined-title">Examination Results</h3>
+        <table class="combined-exam-table">
+          <thead>
+            <tr>
+              <th rowspan="2">Subject</th>
+              <th colspan="3">First Mid</th>
+              <th colspan="3">First Semester</th>
+              <th colspan="3">Second Mid</th>
+              <th colspan="3">Second Semester</th>
+            </tr>
+            <tr>
+              <th>Mark</th>
+              <th>Grade</th>
+              <th>GPA</th>
+              <th>Mark</th>
+              <th>Grade</th>
+              <th>GPA</th>
+              <th>Mark</th>
+              <th>Grade</th>
+              <th>GPA</th>
+              <th>Mark</th>
+              <th>Grade</th>
+              <th>GPA</th>
+            </tr>
+          </thead>
+          <tbody id="combinedExamBody">
+            <!-- Data will be populated by JavaScript -->
+          </tbody>
+          <tfoot>
+            <tr>
+              <th>Total Marks</th>
+              <th colspan="2" id="mid1Total">---</th>
+              <th></th>
+              <th colspan="2" id="sem1Total">---</th>
+              <th></th>
+              <th colspan="2" id="mid2Total">---</th>
+              <th></th>
+              <th colspan="2" id="sem2Total">---</th>
+              <th></th>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+
+      <!-- ================= FINAL RESULT ================= -->
+      <section class="final-section final-result">
+        <h3>Final Result</h3>
+        <table class="final-table">
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Mark</th>
+              <th>Grade</th>
+              <th>GPA</th>
+            </tr>
+          </thead>
+          <tbody id="finalResultBody"></tbody>
+        </table>
+
+        <div class="final-summary single-line">
+          <div class="summary-item">
+            <span>Total Marks:</span>
+            <strong id="totalAvg">---</strong>
+          </div>
+
+          <div class="summary-item">
+            <span>Average GPA:</span>
+            <strong id="finalGPA">---</strong>
+          </div>
+
+          <div class="summary-item">
+            <span>Comments:</span>
+            <strong id="finalComment">---</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SIGNATURE ================= -->
+      <section class="signature-section">
+        <div class="signature-box left">
+          <img src="/static/examcontroler.png" />
+          <div class="sign-line"></div>
+          <p>Exam Controller</p>
+        </div>
+
+        <div class="signature-box right">
+          <img src="/static/principal.png" />
+          <div class="sign-line"></div>
+          <p>Principal</p>
+        </div>
+      </section>
+    </div>
+<script>
+let isReload = false;
+
+window.addEventListener("keydown", (e) => {
+  if (e.key === "F5" || (e.ctrlKey && e.key === "r")) {
+    isReload = true;
+  }
+});
+
+window.addEventListener("beforeunload", () => {
+  if (!isReload) {
+    navigator.sendBeacon("/shutdown");
+  }
+});
+</script>
+
+    <script src="/static/script.js"></script>
+  </body>
+</html>

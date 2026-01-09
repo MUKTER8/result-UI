@@ -1,0 +1,465 @@
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Times New Roman", Georgia, serif;
+}
+
+/* ================= BODY ================= */
+body {
+  background: #e4e7ee;
+  padding: 20px;
+  color: #111;
+}
+
+/* ================= PAGE WRAPPER ================= */
+.page-wrapper {
+  max-width: 1400px;
+  width: 100%;
+  margin: auto;
+  background: #ffffff;
+  padding: clamp(16px, 3vw, 36px);
+  border: 4px double #1a237e;
+  box-shadow: 0 0 0 6px #c9a23f inset;
+  position: relative;
+}
+
+/* ================= WATERMARK ================= */
+.watermark {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 460px;
+  height: 460px;
+  background: url("/static/logo.png") no-repeat center;
+  background-size: contain;
+  opacity: 0.12;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.page-wrapper > *:not(.watermark) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ================= HEADER ================= */
+.institute-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 3px double #7b1e3a;
+  padding-bottom: 18px;
+  margin-bottom: 26px;
+  position: relative;
+}
+
+.header-left {
+  text-align: center;
+}
+
+.header-left h1 {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  color: #1a237e;
+  text-transform: uppercase;
+}
+
+.header-left h3,
+.header-left h4,
+.header-left h5 {
+  margin: 6px 0;
+  color: #1a237e;
+}
+
+.institute-address {
+  font-size: 13px;
+  color: #333;
+  margin: 8px 0;
+}
+
+.publication-year {
+  font-size: 13px;
+  color: #1a237e;
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+/* ================= LOGO (LEFT SIDE - DISPLAY) ================= */
+.header-right {
+  position: absolute;
+  left: 20px;
+  top: 5px;
+}
+
+.institute-logo {
+  width: 95px;
+  height: auto;
+  transition: transform 0.25s ease;
+}
+
+.institute-logo:hover {
+  transform: scale(1.05);
+}
+
+/* ================= INPUT SECTION ================= */
+.input-section {
+  margin-bottom: 24px;
+}
+
+.input-card {
+  background: #f3f5fb;
+  padding: 16px;
+  border: 1.5px solid #1a237e;
+}
+
+.input-group {
+  display: inline-block;
+  margin-right: 16px;
+  margin-bottom: 10px;
+}
+
+.input-group label {
+  display: block;
+  font-weight: 800;
+  font-size: 14px;
+  color: #1a237e;
+  margin-bottom: 4px;
+}
+
+.input-group select,
+.input-group input {
+  padding: 7px 10px;
+  height: 34px;
+  border: 1px solid #999;
+  min-width: 120px;
+}
+
+.button-group {
+  display: inline-block;
+  margin-top: 10px;
+}
+
+.button-group button,
+.button-group .back-btn {
+  height: 34px;
+  padding: 7px 18px;
+  background: #1a237e;
+  color: #fff;
+  border: 1px solid #1a237e;
+  font-weight: 800;
+  cursor: pointer;
+  margin-right: 8px;
+  text-decoration: none;
+  display: inline-block;
+  line-height: 20px;
+}
+
+.button-group button:hover,
+.button-group .back-btn:hover {
+  background: #0d1a6d;
+}
+
+/* ================= SUMMARY SECTION ================= */
+.summary-section {
+  margin-bottom: 16px;
+}
+
+.summary-section h3 {
+  font-size: 16px;
+  color: #1a237e;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.summary-box {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 10px;
+  background: #f3f5fb;
+  border: 1.5px solid #7b1e3a;
+}
+
+.summary-box div {
+  font-size: 14px;
+  color: #333;
+}
+
+.summary-box strong {
+  color: #1a237e;
+  font-size: 15px;
+}
+
+/* ================= TABLE SECTION ================= */
+.table-section {
+  margin-bottom: 20px;
+}
+
+.merit-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.merit-table th,
+.merit-table td {
+  border: 1px solid #b30e0e;
+  padding: 5px 3px;
+  text-align: center;
+  font-size: 11px;
+}
+
+.merit-table th:nth-child(4),
+.merit-table td:nth-child(4) {
+  max-width: 130px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  padding-left: 6px;
+}
+
+.merit-table thead th {
+  background: #ffffff;
+  color: #000000;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  padding: 6px 3px;
+}
+
+.merit-table tbody tr:hover {
+  background: #f9f9f9;
+}
+
+.merit-table tbody tr.fail {
+  background: #ffe5e5;
+}
+
+/* ================= SIGNATURE ================= */
+.signature-section {
+  margin-top: 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 60px;
+}
+
+.signature-box {
+  width: 200px;
+  text-align: center;
+}
+
+.signature-box.left {
+  text-align: left;
+}
+
+.signature-box.right {
+  text-align: right;
+}
+
+.signature-box img {
+  width: 110px;
+  display: block;
+}
+
+.signature-box.left img {
+  margin: 0;
+}
+
+.signature-box.right img {
+  margin-left: auto;
+}
+
+.sign-line {
+  border-top: 2px solid #137adb;
+  margin: 10px 0 6px;
+  width: 100%;
+}
+
+/* ================= PRINT STYLES ================= */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+  }
+
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .input-section,
+  .no-print,
+  button {
+    display: none !important;
+  }
+
+  .page-wrapper {
+    width: 210mm;
+    height: 297mm;
+    padding: 8mm !important;
+    margin: 0 auto !important;
+    border: 2.5px double #1a237e !important;
+    box-shadow: 0 0 0 3px #c9a23f inset !important;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .institute-header {
+    position: relative;
+    padding-top: 3mm;
+    padding-bottom: 3mm;
+    margin-bottom: 3mm;
+    flex-shrink: 0;
+  }
+
+  /* ================= LOGO (LEFT SIDE - PRINT - NO OVERLAP) ================= */
+  .header-right {
+    position: absolute;
+    left: 3mm;
+    top: 3mm;
+    transform: none;
+  }
+
+  .institute-logo {
+    width: 18mm !important;
+    height: auto;
+  }
+
+  .header-left h1 {
+    font-size: 20px;
+    margin-left: 0;
+  }
+
+  .header-left h3 {
+    font-size: 13px;
+  }
+
+  .header-left h5 {
+    font-size: 11px;
+  }
+
+  .institute-address {
+    font-size: 10px;
+  }
+
+  /* ================= SUMMARY SECTION - PRINT ================= */
+  .summary-section {
+    margin-bottom: 3mm;
+    flex-shrink: 0;
+  }
+
+  .summary-section h3 {
+    font-size: 13px;
+    margin-bottom: 2mm;
+  }
+
+  .summary-box {
+    padding: 2mm;
+  }
+
+  /* ================= TABLE - FLEX GROW ================= */
+  .table-section {
+    flex: 1 1 auto;
+    margin-bottom: 2mm;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .merit-table {
+    border-collapse: collapse;
+    margin-bottom: 0;
+  }
+
+  .merit-table th,
+  .merit-table td {
+    padding: 0.7mm 0.5mm;
+    font-size: 8.5px;
+    line-height: 1.1;
+  }
+
+  .merit-table thead th {
+    padding: 1.1mm 0.5mm;
+    font-size: 9px;
+    line-height: 1.1;
+  }
+
+  .merit-table th:nth-child(4),
+  .merit-table td:nth-child(4) {
+    max-width: 90px;
+    font-size: 9px;
+    padding-left: 4px;
+  }
+
+  /* ================= SIGNATURE - BOTTOM ALIGNED ================= */
+  .signature-section {
+    margin-top: auto;
+    padding: 5mm 15mm 3mm 15mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-shrink: 0;
+  }
+
+  .signature-box {
+    width: 70mm;
+  }
+
+  .signature-box.left {
+    text-align: left;
+  }
+
+  .signature-box.right {
+    text-align: right;
+  }
+
+  .signature-box img {
+    width: 25mm;
+  }
+
+  .signature-box.left img {
+    margin: 0;
+  }
+
+  .signature-box.right img {
+    margin-left: auto;
+  }
+
+  .sign-line {
+    border-top: 1.5px solid #137adb;
+    margin: 2mm 0 1mm;
+  }
+
+  .signature-box p {
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  /* ================= WATERMARK - PRINT ================= */
+  .watermark {
+    width: 350px !important;
+    height: 350px !important;
+    opacity: 0.07 !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

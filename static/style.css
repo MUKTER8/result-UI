@@ -1,0 +1,551 @@
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Times New Roman", Georgia, serif;
+}
+
+/* ================= BODY ================= */
+body {
+  background: #e4e7ee;
+  padding: 20px;
+  color: #111;
+}
+
+/* ================= PAGE WRAPPER ================= */
+.page-wrapper {
+  max-width: 1300px;
+  width: 100%;
+  margin: auto;
+  background: #ffffff;
+  padding: clamp(16px, 3vw, 36px);
+  border: 4px double #1a237e;
+  box-shadow: 0 0 0 6px #c9a23f inset;
+  position: relative;
+}
+
+/* ================= WATERMARK ================= */
+.watermark {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 460px;
+  height: 460px;
+  background: url("/static/logo.png") no-repeat center;
+  background-size: contain;
+  opacity: 0.12;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.page-wrapper > *:not(.watermark) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ================= HEADER - ✅ LOGO LEFT SIDE ================= */
+.institute-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 3px double #7b1e3a;
+  padding-bottom: 18px;
+  margin-bottom: 26px;
+  position: relative;
+}
+
+/* ✅ Logo on LEFT side */
+.header-left-logo {
+  position: absolute;
+  left: 20px;
+  top: 5px;
+}
+
+.institute-logo {
+  width: 95px;
+  height: auto;
+  transition: transform 0.25s ease;
+}
+
+.institute-logo:hover {
+  transform: scale(1.05);
+}
+
+/* ✅ Center content */
+.header-center {
+  text-align: center;
+}
+
+.institute-name {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  color: #1a237e;
+  text-transform: uppercase;
+}
+
+.institute-motto {
+  font-size: 14px;
+  font-style: italic;
+  color: #7b1e3a;
+  margin-top: 6px;
+}
+
+.institute-address {
+  font-size: 13px;
+  color: #333;
+}
+
+.publication-year {
+  font-size: 13px;
+  color: #1a237e;
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+/* ================= SEARCH ================= */
+.search-section {
+  margin-bottom: 24px;
+}
+
+.search-box {
+  display: grid;
+  grid-template-columns:
+    auto 120px
+    auto 90px
+    auto 180px
+    auto auto auto;
+  gap: 14px;
+  align-items: center;
+  background: #f3f5fb;
+  padding: 14px 16px;
+  border: 1.5px solid #1a237e;
+}
+
+.search-box label {
+  font-weight: 800;
+  font-size: 14px;
+  color: #1a237e;
+}
+
+.search-box select,
+.search-box input {
+  padding: 7px 10px;
+  height: 34px;
+  border: 1px solid #999;
+}
+
+.search-box button {
+  height: 34px;
+  padding: 7px 18px;
+  background: #1a237e;
+  color: #fff;
+  border: 1px solid #1a237e;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.search-box button:hover {
+  background: #0d1a6d;
+}
+
+/* ================= INFO SECTION ================= */
+.info-section {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.student-info,
+.grading-info {
+  border: 1.5px solid #7b1e3a;
+  padding: 14px;
+}
+
+.student-info h3,
+.grading-info h3 {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 900;
+  color: #1a237e;
+  border-bottom: 2px solid #c9a23f;
+  margin-bottom: 10px;
+}
+
+/* ================= TABLE GLOBAL ================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table th,
+table td {
+  border: 1px solid #b30e0e;
+  padding: 8px;
+  text-align: center;
+  font-size: 15px;
+}
+
+table thead th,
+table tr:first-child th {
+  background: #ffffff;
+  color: #000000;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  border: 1px solid #b30e0e;
+}
+
+table thead th:hover {
+  background: #f0f0f0;
+}
+
+/* ✅ COMBINED EXAM TABLE */
+.combined-exam-section {
+  margin-bottom: 20px;
+  border: 2px solid #1a237e;
+  padding: 12px;
+}
+
+.combined-title {
+  text-align: center;
+  font-size: 17px;
+  font-weight: 900;
+  color: #7b1e3a;
+  border-bottom: 2px solid #c9a23f;
+  margin-bottom: 10px;
+}
+
+.combined-exam-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.combined-exam-table th,
+.combined-exam-table td {
+  border: 1px solid #b30e0e;
+  padding: 6px 5px;
+  text-align: center;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.combined-exam-table thead th {
+  background: #ffffff;
+  color: #000000;
+  font-weight: 900;
+}
+
+.combined-exam-table tfoot th {
+  background: #f3f5fb;
+  font-weight: 900;
+  color: #1a237e;
+}
+
+/* ================= FINAL RESULT ================= */
+.final-section {
+  border: 2px double #1a237e;
+  padding: 14px;
+}
+
+.final-section h3 {
+  text-align: center;
+  font-size: 17px;
+  font-weight: 900;
+  color: #7b1e3a;
+  border-bottom: 2px solid #c9a23f;
+  margin-bottom: 10px;
+}
+
+.final-summary.single-line {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.final-summary.single-line .summary-item {
+  flex: 1;
+  border: 1.5px solid #7b1e3a;
+  padding: 8px;
+  font-weight: 900;
+  color: #1a237e;
+  text-align: center;
+}
+
+/* ================= SIGNATURE ================= */
+.signature-section {
+  margin-top: 80px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 90px;
+}
+
+.signature-box {
+  width: 260px;
+  text-align: center;
+}
+
+.signature-box img {
+  width: 110px;
+}
+
+.sign-line {
+  border-top: 2px solid #137adb;
+  margin: 10px 0 6px;
+}
+
+/* ================= PRINT STYLES - ✅ FULL PAGE BORDER ================= */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body {
+    background: #fff;
+    margin: 0;
+    padding: 0;
+  }
+
+  .search-section,
+  .action-section,
+  button,
+  .no-print {
+    display: none !important;
+  }
+
+  /* ===== PAGE WRAPPER - FULL PAGE BORDER ===== */
+  .page-wrapper {
+    width: 210mm;
+    height: 297mm;
+    padding: 5mm !important;
+    margin: 0 !important;
+    border: 3px double #1a237e !important;
+    box-shadow: 0 0 0 4px #c9a23f inset !important;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  /* ===== HEADER - Logo LEFT ===== */
+  .institute-header {
+    padding-top: 4px;
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+    border-bottom-width: 1.5px !important;
+    flex-shrink: 0;
+  }
+
+  .header-left-logo {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .institute-logo {
+    width: 50px !important;
+    height: auto;
+  }
+
+  .header-center h1,
+  .institute-name {
+    font-size: 24px !important;
+    margin-bottom: 2px !important;
+    letter-spacing: 1px !important;
+    font-weight: 900 !important;
+    color: #1a237e !important;
+  }
+
+  .header-center h6,
+  .header-center h5,
+  .header-center h4 {
+    font-size: 10px !important;
+    margin: 2px 0 !important;
+    font-weight: 700 !important;
+    color: #000 !important;
+  }
+
+  .institute-address {
+    font-size: 9px !important;
+    margin: 2px 0 !important;
+    color: #000 !important;
+  }
+
+  .publication-year {
+    font-size: 10px !important;
+    margin-top: 3px !important;
+    font-weight: 700 !important;
+    color: #000 !important;
+  }
+
+  /* ===== INFO SECTION ===== */
+  .info-section {
+    gap: 5px !important;
+    margin-bottom: 5px !important;
+    page-break-inside: avoid !important;
+    flex-shrink: 0;
+  }
+
+  .student-info,
+  .grading-info {
+    padding: 4px !important;
+    border-width: 1px !important;
+  }
+
+  .student-info h3,
+  .grading-info h3 {
+    font-size: 11px !important;
+    margin-bottom: 4px !important;
+    padding-bottom: 2px !important;
+    font-weight: 900 !important;
+  }
+
+  .student-info table td,
+  .grading-info table td,
+  .student-info table th,
+  .grading-info table th {
+    padding: 3px 4px !important;
+    font-size: 9px !important;
+    font-weight: 600 !important;
+  }
+
+  /* ===== COMBINED EXAM TABLE ===== */
+  .combined-exam-section {
+    margin-bottom: 5px !important;
+    padding: 4px !important;
+    border-width: 1px !important;
+    page-break-inside: avoid !important;
+    flex-shrink: 0;
+  }
+
+  .combined-title {
+    font-size: 11px !important;
+    margin-bottom: 4px !important;
+    padding-bottom: 2px !important;
+    font-weight: 900 !important;
+  }
+
+  .combined-exam-table th,
+  .combined-exam-table td {
+    padding: 2px 3px !important;
+    font-size: 8px !important;
+    line-height: 1.2 !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+  }
+
+  .combined-exam-table thead th {
+    padding: 3px 3px !important;
+    font-size: 8px !important;
+    font-weight: 900 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .combined-exam-table tfoot th {
+    padding: 2px 3px !important;
+    font-size: 8px !important;
+    font-weight: 900 !important;
+  }
+
+  /* ===== FINAL RESULT SECTION ===== */
+  .final-section {
+    margin-bottom: 5px !important;
+    padding: 4px !important;
+    border-width: 1px !important;
+    page-break-inside: avoid !important;
+    flex-shrink: 0;
+  }
+
+  .final-section h3 {
+    font-size: 11px !important;
+    margin-bottom: 4px !important;
+    padding-bottom: 2px !important;
+    font-weight: 900 !important;
+  }
+
+  .final-table th,
+  .final-table td {
+    padding: 3px 4px !important;
+    font-size: 9px !important;
+    font-weight: 600 !important;
+  }
+
+  .final-summary.single-line {
+    margin-top: 6px !important;
+    gap: 6px !important;
+  }
+
+  .final-summary.single-line .summary-item {
+    padding: 4px !important;
+    font-size: 9px !important;
+    border-width: 1px !important;
+    font-weight: 700 !important;
+  }
+
+  /* ===== SIGNATURE SECTION - BOTTOM POSITIONED ===== */
+  .signature-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 0 40px;
+    margin-top: auto !important;
+    padding-bottom: 0 !important;
+    page-break-inside: avoid !important;
+  }
+
+  .signature-box {
+    width: 120px;
+    text-align: center;
+  }
+
+  .signature-box img {
+    display: block;
+    margin: 0 auto 4px auto;
+    width: 55px !important;
+    height: auto;
+  }
+
+  .sign-line {
+    border-top: 1.5px solid #000;
+    margin: 5px 0 3px;
+  }
+
+  .signature-box p {
+    margin: 0;
+    font-size: 9px !important;
+    font-weight: 900;
+  }
+
+  /* ===== WATERMARK ===== */
+  .watermark {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 350px !important;
+    height: 350px !important;
+    transform: translate(-50%, -50%);
+    opacity: 0.08 !important;
+    z-index: 0;
+  }
+
+  /* ===== COLOR PRESERVATION ===== */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* ===== PREVENT PAGE BREAKS ===== */
+  html,
+  body {
+    height: 285mm !important;
+    width: 200mm !important;
+  }
+
+  .page-wrapper {
+    overflow: hidden !important;
+  }
+}
